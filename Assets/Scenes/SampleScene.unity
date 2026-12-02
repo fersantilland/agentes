@@ -442,6 +442,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1112206356}
   - component: {fileID: 1112206357}
+  - component: {fileID: 1112206358}
   m_Layer: 0
   m_Name: Escenario
   m_TagString: Untagged
@@ -476,6 +477,66 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eed0754c2e2c4900a43bdd025761830, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscenarioCruces
+--- !u!114 &1112206358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112206355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eed0754c2e2c4900a43bdd025761830, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EscenarioCruces
+--- !u!1 &1165842923
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1165842924}
+  - component: {fileID: 1165842925}
+  m_Layer: 0
+  m_Name: Conexion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1165842924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165842923}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.00008, y: 0, z: 0.00001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1165842925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165842923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ebe464b8dceb439e842d1fee4fb4b5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConexionPython
+  carroPrefab: {fileID: 4843835331426800291, guid: db594811e4df3435cbe095ed62a4dff1, type: 3}
+  escenario: {fileID: 1112206356}
+  escalaCarro: 0.85
+  intervalo: 0.25
 --- !u!1 &1612677814
 GameObject:
   m_ObjectHideFlags: 0
@@ -486,6 +547,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1612677815}
   - component: {fileID: 1612677816}
+  - component: {fileID: 1612677817}
   m_Layer: 0
   m_Name: DecoracionCiudad
   m_TagString: Untagged
@@ -522,6 +584,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DecoracionCiudad
   edificioPrefab: {fileID: 0}
   arbolPrefab: {fileID: 0}
+--- !u!114 &1612677817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612677814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85257bde72fbb44efbaf5caec15378ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecoracionCiudad
+  edificioPrefab: {fileID: 0}
+  arbolPrefab: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -531,3 +607,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1112206356}
   - {fileID: 1612677815}
+  - {fileID: 1165842924}

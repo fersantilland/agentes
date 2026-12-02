@@ -29,7 +29,7 @@ public class DecoracionCiudad : MonoBehaviour
         Edificio(4, 50, 12, 10, 10);
         Edificio(17, 64, 10, 9, 10);
         Edificio(45, 80, 12, 11, 10);
-        Edificio(61, 83, 10, 8, 8);
+        Edificio(47, 100, 10, 8, 8);
         Edificio(109, 82, 10, 8, 9);
         Edificio(131, 77, 15, 12, 11);
         Edificio(153, 69, 14, 8, 10);
@@ -41,7 +41,7 @@ public class DecoracionCiudad : MonoBehaviour
         Edificio(243, -29, 12, 9, 10);
         Edificio(208, -8, 12, 10, 10);
         Edificio(187, 4, 12, 13, 10);
-        Edificio(139, -7, 12, 8, 10);
+        Edificio(126, -12, 12, 8, 10);
         Edificio(109, 9, 13, 9, 10);
         Edificio(87, -6, 13, 8, 10);
         Edificio(59, -11, 12, 8, 10);
