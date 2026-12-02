@@ -1,0 +1,6 @@
+Controlador,Llegadas,Salidas veh/h,Tiempo de viaje prom. (s),Espera total (veh-h),Fila prom. en accesos,Fila máx. en accesos,Bloqueos (autos),Cambios de reparto,Fila exterior al final,Eficiencia salida/entrada,Autos olvidados
+Fijo 45/45,2531.33,2476.0,87.51,26.26,47.54,63.67,78.67,0.0,0.0,0.99,0.0
+Local (heurístico),2531.33,2479.0,83.41,23.28,40.46,58.33,90.0,48.67,0.0,0.99,128.33
+Q · Prioridad flujo,2531.33,2475.33,87.37,26.25,45.34,65.33,89.67,60.0,0.33,0.99,270.67
+Q · Reducir congestión,2531.33,2483.33,82.47,22.52,40.27,55.67,86.0,33.33,0.0,0.99,139.67
+Q · Coordinación y estabilidad,2531.33,2483.0,85.76,24.84,42.92,61.67,89.33,64.33,0.0,0.99,188.33
