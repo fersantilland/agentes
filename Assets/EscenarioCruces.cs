@@ -48,12 +48,12 @@ public class EscenarioCruces : MonoBehaviour
         Acceso("03a Ahuehuetes NO", c3a, new Vector3(60, 0, 90.5f), 5, 7);
         Calle("03a Ahuehuetes SE", c3a, new Vector3(118.5f, 0, 23), 5);
         Semaforo("03a Garcia Roel O", c3a, c2, 9, 7);
-        Semaforo("03a Garcia Roel E", c3a, c3b, 9, 7);
+        Semaforo("03a Garcia Roel E", c3a, c3b, 9, 4.5f);
 
         // Cruce 03b: Los Nogales.
         Acceso("03b Nogales NO", c3b, new Vector3(83.5f, 0, 95.5f), 5, 7);
         Calle("03b Nogales SE", c3b, new Vector3(137.5f, 0, 22), 5);
-        Semaforo("03b Garcia Roel O", c3b, c3a, 9, 7);
+        Semaforo("03b Garcia Roel O", c3b, c3a, 9, 4.5f);
         Semaforo("03b Garcia Roel E", c3b, c4, 9, 7);
 
         // Cruce 04: Jesus Cantu y Luis Elizondo.

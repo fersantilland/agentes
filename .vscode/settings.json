@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "agentes.slnx",
+    "dotnet.defaultSolution": "semex.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
