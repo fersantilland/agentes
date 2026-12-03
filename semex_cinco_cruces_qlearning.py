@@ -27,7 +27,9 @@ La organización socioformadora es **SEMEX**. La propuesta es un **controlador s
 
 **Nota:** los ciclos y repartos son didácticos, como en el laboratorio. No son un plan semafórico validado por SEMEX.
 """
-
+import json
+import socket
+import time
 from collections import defaultdict, deque
 from dataclasses import dataclass
 import numpy as np
@@ -688,6 +690,23 @@ Muestra los primeros 400 segundos (4 ciclos) con el mejor controlador Q-learning
 
 anim_res = simular(agentes[mejor_q.replace("Q · ", "")], semilla=SEMILLAS_EVAL[0], vista=400, paso_vista=4)
 cuadros = anim_res["cuadros"]
+with socket.create_connection(("127.0.0.1", 5000)) as sock:
+    for cuadro in cuadros:
+        mensaje = {
+            "t": int(cuadro["t"]),
+            "autos": cuadro["autos"].tolist(),
+            "luces": {
+                f"{cruce}_{fase}": estado
+                for (cruce, fase), estado in cuadro["luces"].items()
+            },
+            "plan": {
+                str(cruce): int(plan)
+                for cruce, plan in cuadro["plan"].items()
+            },
+        }
+
+        sock.sendall((json.dumps(mensaje) + "\n").encode("utf-8"))
+        time.sleep(0.1)
 marcas = [(i, f, pos[carril[-1]]) for (i, f), lista in carriles_entrada.items() for carril in lista]
 COLOR_LUZ = {"verde": "#1fa64a", "amarillo": "#f2b01e", "rojo": "#d9412b"}
 
