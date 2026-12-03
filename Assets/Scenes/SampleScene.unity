@@ -551,6 +551,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b15aca0c6edf7204bb7dc4a022c36465, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnityTcpServer
+  simulador: {fileID: 0}
+  mostrarMensajes: 1
 --- !u!4 &2024022306
 Transform:
   m_ObjectHideFlags: 0

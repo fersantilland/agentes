@@ -14,6 +14,10 @@ public class UnityTcpServer : MonoBehaviour
     private Thread thread;
     private volatile bool stopping;
 
+    [Tooltip("Si se deja vacío, se agrega uno automáticamente a este objeto.")]
+    public SimuladorTrafico simulador;
+    public bool mostrarMensajes = false;
+
     void Start()
     {
         listener = new TcpListener(IPAddress.Any, 5000);
@@ -59,7 +63,16 @@ public class UnityTcpServer : MonoBehaviour
     {
         string message;
         while (messages.TryDequeue(out message))
-            Debug.Log("Recibido: " + message);
+        {
+            if (mostrarMensajes) Debug.Log("Recibido: " + message);
+
+            if (simulador == null)
+            {
+                simulador = FindFirstObjectByType<SimuladorTrafico>();
+                if (simulador == null) simulador = gameObject.AddComponent<SimuladorTrafico>();
+            }
+            simulador.AplicarMensaje(message);
+        }
     }
 
     void OnDestroy()

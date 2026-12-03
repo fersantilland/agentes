@@ -347,7 +347,8 @@ def es_centro(celda):
 ENTRADAS = {(o, c): sum(op.values()) for c, accesos in giros.items()
             for o, op in accesos.items() if o not in giros}
 
-def simular(control, semilla, segundos=SEGUNDOS, pesos=None, aprender=False, vista=0, paso_vista=2):
+def simular(control, semilla, segundos=SEGUNDOS, pesos=None, aprender=False, vista=0, paso_vista=2,
+            max_salidas=None):
     pesos = pesos or CONFIGURACIONES["Reducir congestión"]
     azar = np.random.default_rng(semilla)          # Solo la demanda usa esta semilla
     filas = {e: deque() for e in ENTRADAS}
@@ -464,8 +465,14 @@ def simular(control, semilla, segundos=SEGUNDOS, pesos=None, aprender=False, vis
         assert len(ocupadas) == len(activos)
         if t < vista and t % paso_vista == 0:
             cuadros.append({"t": t, "autos": np.array([pos[a.ruta[a.indice]] for a in activos.values()]),
+                            "ids": [int(a.id) for a in activos.values()],
+                            "celdas": [a.ruta[a.indice] for a in activos.values()],
                             "luces": {(i, f): luz(f, t, plan[i]) for i in SEMAFOROS for f in FASES},
-                            "plan": dict(plan)})
+                            "plan": dict(plan), "salidas": salidas})
+
+        # Opcional: terminar cuando ya salieron suficientes autos de la red (para Unity).
+        if max_salidas and salidas >= max_salidas and t % paso_vista == 0:
+            break
 
     cerrar_y_decidir(segundos)
     pendientes = sum(map(len, filas.values()))
@@ -690,23 +697,86 @@ Muestra los primeros 400 segundos (4 ciclos) con el mejor controlador Q-learning
 
 anim_res = simular(agentes[mejor_q.replace("Q · ", "")], semilla=SEMILLAS_EVAL[0], vista=400, paso_vista=4)
 cuadros = anim_res["cuadros"]
+# --- Posiciones en la escena de Unity (las mismas medidas de EscenarioCruces.cs) ---
+# Se coloca cada auto según la calle y la celda en la que va, para que en Unity
+# se detenga justo antes del semáforo y no en medio del cruce.
+PUNTOS_UNITY = {
+    "1": (0, 0), "2": (55, 48), "A": (90, 56), "B": (109, 58), "4": (176, 38), "5": (243, 18),
+    "Garza NO": (-22, 42), "Garza SE": (17, -36), "Del Estado": (-32, -26),
+    "Junco NO": (27, 76), "Junco SE": (80, 20),
+    "Ahuehuetes": (70, 79), "Sur A": (109, 34),
+    "Los Nogales": (92, 83), "Sur B": (128, 34),
+    "Jesús Cantú": (176, 79), "Luis Elizondo": (153, 1),
+    "Covarrubias E": (281, 26), "Independencia": (241, 53),
+    "Primavera SE": (262, -16), "Salida SO": (225, -16),
+}
+# Ancho de las calles laterales (las demás miden 9).
+ANCHO_UNITY = {"Garza NO": 6, "Garza SE": 6, "Ahuehuetes": 5, "Sur A": 5, "Los Nogales": 5,
+               "Sur B": 5, "Independencia": 5, "Primavera SE": 5, "Salida SO": 5}
+# Distancia del centro del cruce a la que se detiene el auto (semáforo + medio carro).
+ALTO_UNITY = {"1": 14.5, "2": 9.5, "A": 8.5, "B": 8.5, "4": 9.5, "5": 9.5}
+# Distancia del centro del cruce donde empieza el carril de salida (orilla del cruce).
+SALIDA_UNITY = {"1": 11, "2": 4.5, "A": 4.5, "B": 4.5, "4": 4.5, "5": 4.5}
+RADIO_ANILLO_UNITY = 8.5   # Glorieta: asfalto de radio 11 e isla de radio 6
+
+def pos_unity(celda):
+    if celda[0] == "anillo":
+        angulo = celda[1] * 2 * np.pi / 16
+        return RADIO_ANILLO_UNITY * np.array([np.cos(angulo), np.sin(angulo)])
+    if celda[0] == "centro":
+        _, cruce, origen = celda
+        c = np.array(PUNTOS_UNITY[cruce], float)
+        d = np.array(PUNTOS_UNITY[origen], float) - c
+        return c + 2.5 * d / np.linalg.norm(d)
+    inicio, fin, i = celda
+    a, b = np.array(PUNTOS_UNITY[inicio], float), np.array(PUNTOS_UNITY[fin], float)
+    largo = np.linalg.norm(b - a)
+    u = (b - a) / largo
+    margen_a = SALIDA_UNITY.get(inicio, 2.0)
+    margen_b = ALTO_UNITY.get(fin, 2.0)
+    n = len(carriles[inicio, fin])
+    distancia = margen_a + (largo - margen_a - margen_b) * i / (n - 1)
+    ancho = min(ANCHO_UNITY.get(inicio, 9), ANCHO_UNITY.get(fin, 9))
+    derecha = np.array([u[1], -u[0]]) * ancho / 4   # Centro del carril derecho
+    return a + distancia * u + derecha
+
+# Cada cuadro avanza 4 s de simulación. Con 0.4 s entre cuadros, Unity va 10 veces más rápido que el tiempo real.
+# Sube este valor para verlo más lento (1.0 = 4 veces, 4.0 = tiempo real).
+PAUSA_UNITY = 0.4
+
+# La simulación para Unity corre hasta que 1000 autos terminan su viaje (o hasta que se acabe la hora).
+AUTOS_PARA_TERMINAR = 1000
+unity_res = simular(agentes[mejor_q.replace("Q · ", "")], semilla=SEMILLAS_EVAL[0],
+                    vista=SEGUNDOS, paso_vista=4, max_salidas=AUTOS_PARA_TERMINAR)
+cuadros_unity = unity_res["cuadros"]
+print(f"Enviando {len(cuadros_unity)} cuadros a Unity "
+      f"(unos {len(cuadros_unity) * PAUSA_UNITY / 60:.1f} min)...")
+
 with socket.create_connection(("127.0.0.1", 5000)) as sock:
-    for cuadro in cuadros:
+    for cuadro in cuadros_unity:
+        # Formato con listas de objetos para que Unity lo lea con JsonUtility.
         mensaje = {
             "t": int(cuadro["t"]),
-            "autos": cuadro["autos"].tolist(),
-            "luces": {
-                f"{cruce}_{fase}": estado
+            "salidas": int(cuadro["salidas"]),
+            "meta": AUTOS_PARA_TERMINAR,
+            "autos": [
+                {"id": id_auto, "x": float(xy[0]), "y": float(xy[1])}
+                for id_auto, xy in zip(cuadro["ids"], map(pos_unity, cuadro["celdas"]))
+            ],
+            "luces": [
+                {"cruce": str(cruce), "fase": fase, "estado": estado}
                 for (cruce, fase), estado in cuadro["luces"].items()
-            },
-            "plan": {
-                str(cruce): int(plan)
+            ],
+            "plan": [
+                {"cruce": str(cruce), "plan": int(plan)}
                 for cruce, plan in cuadro["plan"].items()
-            },
+            ],
         }
 
         sock.sendall((json.dumps(mensaje) + "\n").encode("utf-8"))
-        time.sleep(0.1)
+        time.sleep(PAUSA_UNITY)
+print(f"Listo: {cuadros_unity[-1]['salidas']} autos terminaron su viaje en "
+      f"{cuadros_unity[-1]['t']} s de simulación.")
 marcas = [(i, f, pos[carril[-1]]) for (i, f), lista in carriles_entrada.items() for carril in lista]
 COLOR_LUZ = {"verde": "#1fa64a", "amarillo": "#f2b01e", "rojo": "#d9412b"}
 
