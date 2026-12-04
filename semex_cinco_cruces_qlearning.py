@@ -702,19 +702,21 @@ cuadros = anim_res["cuadros"]
 # se detenga justo antes del semáforo y no en medio del cruce.
 PUNTOS_UNITY = {
     "1": (0, 0), "2": (55, 48), "A": (90, 56), "B": (109, 58), "4": (176, 38), "5": (243, 18),
-    "Garza NO": (-22, 42), "Garza SE": (17, -36), "Del Estado": (-32, -26),
-    "Junco NO": (27, 76), "Junco SE": (80, 20),
-    "Ahuehuetes": (70, 79), "Sur A": (109, 34),
-    "Los Nogales": (92, 83), "Sur B": (128, 34),
-    "Jesús Cantú": (176, 79), "Luis Elizondo": (153, 1),
-    "Covarrubias E": (281, 26), "Independencia": (241, 53),
-    "Primavera SE": (262, -16), "Salida SO": (225, -16),
+    "Garza NO": (-33, 63), "Garza SE": (25.5, -54), "Del Estado": (-48, -39),
+    "Junco NO": (13, 90), "Junco SE": (92.5, 6),
+    "Ahuehuetes": (60, 90.5), "Sur A": (118.5, 23),
+    "Los Nogales": (83.5, 95.5), "Sur B": (137.5, 22),
+    "Jesús Cantú": (176, 99.5), "Luis Elizondo": (141.5, -17.5),
+    "Covarrubias E": (300, 30), "Independencia": (240, 70.5),
+    "Primavera SE": (271.5, -33), "Salida SO": (216, -33),
 }
 # Ancho de las calles laterales (las demás miden 9).
 ANCHO_UNITY = {"Garza NO": 6, "Garza SE": 6, "Ahuehuetes": 5, "Sur A": 5, "Los Nogales": 5,
                "Sur B": 5, "Independencia": 5, "Primavera SE": 5, "Salida SO": 5}
 # Distancia del centro del cruce a la que se detiene el auto (semáforo + medio carro).
 ALTO_UNITY = {"1": 14.5, "2": 9.5, "A": 8.5, "B": 8.5, "4": 9.5, "5": 9.5}
+# Entre 03a y 03b la calle es corta y esos semáforos están a 4.5 del cruce.
+ALTO_UNITY_ACCESO = {("A", "B"): 6, ("B", "A"): 6}
 # Distancia del centro del cruce donde empieza el carril de salida (orilla del cruce).
 SALIDA_UNITY = {"1": 11, "2": 4.5, "A": 4.5, "B": 4.5, "4": 4.5, "5": 4.5}
 RADIO_ANILLO_UNITY = 8.5   # Glorieta: asfalto de radio 11 e isla de radio 6
@@ -733,7 +735,7 @@ def pos_unity(celda):
     largo = np.linalg.norm(b - a)
     u = (b - a) / largo
     margen_a = SALIDA_UNITY.get(inicio, 2.0)
-    margen_b = ALTO_UNITY.get(fin, 2.0)
+    margen_b = ALTO_UNITY_ACCESO.get((fin, inicio), ALTO_UNITY.get(fin, 2.0))
     n = len(carriles[inicio, fin])
     distancia = margen_a + (largo - margen_a - margen_b) * i / (n - 1)
     ancho = min(ANCHO_UNITY.get(inicio, 9), ANCHO_UNITY.get(fin, 9))

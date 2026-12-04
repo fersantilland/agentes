@@ -39,7 +39,7 @@ public class SimuladorTrafico : MonoBehaviour
     static readonly Dictionary<string, string[]> semaforosPorFase = new Dictionary<string, string[]>
     {
         { "1_principal",   new[] { "01 Del Estado", "01 Garcia Roel" } },
-        { "1_transversal", new[] { "01 Garza NO", "01 Garza SE" } },
+        { "1_transversal", new[] { "01 Garza NO" } },
         { "2_principal",   new[] { "02 Garcia Roel O", "02 Garcia Roel E" } },
         { "2_transversal", new[] { "02 Junco NO", "02 Junco SE" } },
         { "A_principal",   new[] { "03a Garcia Roel O", "03a Garcia Roel E" } },
@@ -48,8 +48,8 @@ public class SimuladorTrafico : MonoBehaviour
         { "B_transversal", new[] { "03b Nogales NO" } },
         { "4_principal",   new[] { "04 Garcia Roel", "04 Covarrubias" } },
         { "4_transversal", new[] { "04 Jesus Cantu", "04 Luis Elizondo" } },
-        { "5_principal",   new[] { "05 Covarrubias O" } },
-        { "5_transversal", new[] { "05 Independencia", "05 Primavera SE" } },
+        { "5_principal",   new[] { "05 Covarrubias O", "05 Covarrubias E" } },
+        { "5_transversal", new[] { "05 Primavera SE" } },
     };
 
     static readonly Color apagado = new Color(0.15f, 0.15f, 0.15f);
