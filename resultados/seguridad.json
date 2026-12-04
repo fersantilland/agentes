@@ -1,0 +1,9 @@
+{
+  "cambios_de_reparto_revisados": 3155,
+  "cambios_antes_de_3_ciclos": 0,
+  "verde_minimo_s": 30,
+  "ciclo_s": 100,
+  "amarillo_s": 3,
+  "todo_rojo_s": 2,
+  "nota": "Un auto solo entra al centro del cruce con su fase en verde (regla del simulador)."
+}

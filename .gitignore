@@ -136,3 +136,11 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# El paquete de Unity de la entrega sí se sube
+!SEMEX_semaforos.unitypackage

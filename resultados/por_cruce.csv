@@ -1,0 +1,121 @@
+Escenario,Controlador,Cruce,Fila prom.,Bloqueos/h,Atendidos veh/h,Cambios/h,Ciclos 30/60,Ciclos 45/45,Ciclos 60/30
+Baja (×0.6),Fijo 45/45,01,4.778,14.667,575.667,0.0,0.0,1.0,0.0
+Baja (×0.6),Fijo 45/45,02,1.648,0.0,800.333,0.0,0.0,1.0,0.0
+Baja (×0.6),Fijo 45/45,03a,3.222,0.0,530.667,0.0,0.0,1.0,0.0
+Baja (×0.6),Fijo 45/45,03b,7.38,0.0,530.0,0.0,0.0,1.0,0.0
+Baja (×0.6),Fijo 45/45,04,3.102,12.0,902.0,0.0,0.0,1.0,0.0
+Baja (×0.6),Fijo 45/45,05,6.972,1.0,512.333,0.0,0.0,1.0,0.0
+Baja (×0.6),Local (heurístico),01,3.806,17.333,577.333,9.333,0.0,0.509,0.491
+Baja (×0.6),Local (heurístico),02,2.722,0.0,801.333,8.333,0.0,0.63,0.37
+Baja (×0.6),Local (heurístico),03a,2.315,0.333,531.0,10.0,0.0,0.583,0.417
+Baja (×0.6),Local (heurístico),03b,5.38,2.333,530.667,9.0,0.0,0.38,0.62
+Baja (×0.6),Local (heurístico),04,4.602,13.0,902.333,9.333,0.0,0.565,0.435
+Baja (×0.6),Local (heurístico),05,5.5,1.667,515.333,10.0,0.0,0.417,0.583
+Baja (×0.6),Q · Reducir congestión,01,3.676,22.333,578.0,2.667,0.0,0.102,0.898
+Baja (×0.6),Q · Reducir congestión,02,3.824,0.0,804.0,11.333,0.0,0.435,0.565
+Baja (×0.6),Q · Reducir congestión,03a,0.63,0.0,535.667,1.0,0.0,0.0,1.0
+Baja (×0.6),Q · Reducir congestión,03b,4.454,0.0,533.667,1.0,0.0,0.0,1.0
+Baja (×0.6),Q · Reducir congestión,04,5.722,15.333,902.0,12.0,0.009,0.481,0.509
+Baja (×0.6),Q · Reducir congestión,05,4.417,1.0,515.667,1.0,0.0,0.0,1.0
+Baja (×0.6),Q · Reducir congestión · demanda variable,01,3.37,25.333,579.0,1.0,0.0,0.0,1.0
+Baja (×0.6),Q · Reducir congestión · demanda variable,02,3.602,0.0,804.0,11.333,0.0,0.435,0.565
+Baja (×0.6),Q · Reducir congestión · demanda variable,03a,1.028,0.0,534.0,3.333,0.028,0.065,0.907
+Baja (×0.6),Q · Reducir congestión · demanda variable,03b,4.417,0.333,533.0,1.0,0.0,0.0,1.0
+Baja (×0.6),Q · Reducir congestión · demanda variable,04,5.657,15.333,902.333,12.0,0.028,0.472,0.5
+Baja (×0.6),Q · Reducir congestión · demanda variable,05,4.417,1.0,515.667,1.0,0.0,0.0,1.0
+Media (×1.0),Fijo 45/45,01,10.472,53.667,944.667,0.0,0.0,1.0,0.0
+Media (×1.0),Fijo 45/45,02,2.87,0.0,1339.0,0.0,0.0,1.0,0.0
+Media (×1.0),Fijo 45/45,03a,4.278,0.0,880.333,0.0,0.0,1.0,0.0
+Media (×1.0),Fijo 45/45,03b,13.37,0.0,885.667,0.0,0.0,1.0,0.0
+Media (×1.0),Fijo 45/45,04,5.167,22.667,1483.0,0.0,0.0,1.0,0.0
+Media (×1.0),Fijo 45/45,05,11.38,2.333,848.333,0.0,0.0,1.0,0.0
+Media (×1.0),Local (heurístico),01,7.176,56.667,945.667,9.667,0.0,0.407,0.593
+Media (×1.0),Local (heurístico),02,4.704,0.0,1340.333,10.333,0.0,0.565,0.435
+Media (×1.0),Local (heurístico),03a,3.25,0.667,887.0,11.0,0.0,0.537,0.463
+Media (×1.0),Local (heurístico),03b,8.769,5.667,892.0,3.667,0.0,0.148,0.852
+Media (×1.0),Local (heurístico),04,8.306,25.667,1486.0,8.0,0.0,0.37,0.63
+Media (×1.0),Local (heurístico),05,8.259,1.333,852.0,6.0,0.0,0.25,0.75
+Media (×1.0),Q · Reducir congestión,01,8.194,58.0,949.0,8.667,0.0,0.37,0.63
+Media (×1.0),Q · Reducir congestión,02,5.88,0.0,1340.0,10.0,0.0,0.407,0.593
+Media (×1.0),Q · Reducir congestión,03a,1.25,2.0,887.0,1.0,0.0,0.0,1.0
+Media (×1.0),Q · Reducir congestión,03b,7.611,0.0,892.0,2.333,0.0,0.056,0.944
+Media (×1.0),Q · Reducir congestión,04,10.287,25.667,1485.667,10.333,0.167,0.389,0.444
+Media (×1.0),Q · Reducir congestión,05,7.046,0.333,853.333,1.0,0.0,0.0,1.0
+Media (×1.0),Q · Reducir congestión · demanda variable,01,6.315,56.0,951.0,3.0,0.0,0.083,0.917
+Media (×1.0),Q · Reducir congestión · demanda variable,02,5.38,0.0,1341.667,10.0,0.0,0.454,0.546
+Media (×1.0),Q · Reducir congestión · demanda variable,03a,2.639,0.333,886.667,7.0,0.056,0.194,0.75
+Media (×1.0),Q · Reducir congestión · demanda variable,03b,7.796,4.0,892.0,2.333,0.0,0.056,0.944
+Media (×1.0),Q · Reducir congestión · demanda variable,04,9.574,23.333,1486.333,11.0,0.194,0.343,0.463
+Media (×1.0),Q · Reducir congestión · demanda variable,05,7.176,1.0,854.0,1.0,0.0,0.0,1.0
+Alta (×1.3),Fijo 45/45,01,16.944,108.667,1256.667,0.0,0.0,1.0,0.0
+Alta (×1.3),Fijo 45/45,02,3.898,0.667,1749.667,0.0,0.0,1.0,0.0
+Alta (×1.3),Fijo 45/45,03a,5.074,0.0,1157.667,0.0,0.0,1.0,0.0
+Alta (×1.3),Fijo 45/45,03b,18.444,0.0,1166.0,0.0,0.0,1.0,0.0
+Alta (×1.3),Fijo 45/45,04,7.093,46.0,1916.0,0.0,0.0,1.0,0.0
+Alta (×1.3),Fijo 45/45,05,15.463,3.0,1151.0,0.0,0.0,1.0,0.0
+Alta (×1.3),Local (heurístico),01,8.991,143.333,1272.333,5.0,0.0,0.204,0.796
+Alta (×1.3),Local (heurístico),02,6.611,0.667,1755.0,10.667,0.0,0.509,0.491
+Alta (×1.3),Local (heurístico),03a,3.796,1.0,1169.333,11.0,0.0,0.481,0.519
+Alta (×1.3),Local (heurístico),03b,11.787,11.333,1178.667,2.333,0.0,0.093,0.907
+Alta (×1.3),Local (heurístico),04,10.87,36.0,1919.333,4.0,0.0,0.194,0.806
+Alta (×1.3),Local (heurístico),05,10.981,1.667,1158.0,2.333,0.0,0.083,0.917
+Alta (×1.3),Q · Reducir congestión,01,11.778,140.333,1269.333,11.0,0.0,0.435,0.565
+Alta (×1.3),Q · Reducir congestión,02,8.194,1.0,1757.667,9.667,0.0,0.37,0.63
+Alta (×1.3),Q · Reducir congestión,03a,1.704,4.0,1169.667,1.0,0.0,0.0,1.0
+Alta (×1.3),Q · Reducir congestión,03b,10.954,0.0,1178.667,5.0,0.0,0.167,0.833
+Alta (×1.3),Q · Reducir congestión,04,12.852,36.0,1918.0,8.0,0.185,0.315,0.5
+Alta (×1.3),Q · Reducir congestión,05,10.38,2.0,1158.333,1.0,0.0,0.0,1.0
+Alta (×1.3),Q · Reducir congestión · demanda variable,01,9.648,118.0,1269.333,5.667,0.0,0.194,0.806
+Alta (×1.3),Q · Reducir congestión · demanda variable,02,6.954,1.0,1753.333,7.333,0.0,0.444,0.556
+Alta (×1.3),Q · Reducir congestión · demanda variable,03a,3.963,1.667,1166.0,10.0,0.028,0.389,0.583
+Alta (×1.3),Q · Reducir congestión · demanda variable,03b,10.917,8.333,1174.333,3.333,0.0,0.148,0.852
+Alta (×1.3),Q · Reducir congestión · demanda variable,04,12.75,36.333,1919.0,10.0,0.231,0.333,0.435
+Alta (×1.3),Q · Reducir congestión · demanda variable,05,10.259,2.0,1157.667,1.0,0.0,0.0,1.0
+Transversales cargadas (×1.6),Fijo 45/45,01,15.38,72.333,1215.667,0.0,0.0,1.0,0.0
+Transversales cargadas (×1.6),Fijo 45/45,02,3.565,0.333,1831.333,0.0,0.0,1.0,0.0
+Transversales cargadas (×1.6),Fijo 45/45,03a,3.981,0.0,1095.0,0.0,0.0,1.0,0.0
+Transversales cargadas (×1.6),Fijo 45/45,03b,17.491,0.0,1101.0,0.0,0.0,1.0,0.0
+Transversales cargadas (×1.6),Fijo 45/45,04,7.796,48.667,1961.333,0.0,0.0,1.0,0.0
+Transversales cargadas (×1.6),Fijo 45/45,05,12.722,2.333,1030.667,0.0,0.0,1.0,0.0
+Transversales cargadas (×1.6),Local (heurístico),01,9.176,91.0,1225.667,9.333,0.0,0.398,0.602
+Transversales cargadas (×1.6),Local (heurístico),02,5.75,0.667,1832.333,9.667,0.0,0.602,0.398
+Transversales cargadas (×1.6),Local (heurístico),03a,3.231,0.667,1100.0,11.333,0.0,0.5,0.5
+Transversales cargadas (×1.6),Local (heurístico),03b,12.009,6.333,1108.0,1.0,0.0,0.028,0.972
+Transversales cargadas (×1.6),Local (heurístico),04,10.843,45.667,1962.0,8.333,0.0,0.361,0.639
+Transversales cargadas (×1.6),Local (heurístico),05,9.241,1.0,1031.667,4.0,0.0,0.167,0.833
+Transversales cargadas (×1.6),Q · Reducir congestión,01,10.454,102.0,1228.333,9.667,0.0,0.389,0.611
+Transversales cargadas (×1.6),Q · Reducir congestión,02,6.713,0.333,1833.667,10.333,0.0,0.454,0.546
+Transversales cargadas (×1.6),Q · Reducir congestión,03a,1.148,1.667,1101.0,1.0,0.0,0.0,1.0
+Transversales cargadas (×1.6),Q · Reducir congestión,03b,12.37,0.0,1105.333,5.0,0.0,0.176,0.824
+Transversales cargadas (×1.6),Q · Reducir congestión,04,11.5,48.0,1963.0,6.667,0.083,0.361,0.556
+Transversales cargadas (×1.6),Q · Reducir congestión,05,8.843,1.0,1032.333,1.667,0.0,0.028,0.972
+Transversales cargadas (×1.6),Q · Reducir congestión · demanda variable,01,9.037,104.333,1228.333,5.667,0.0,0.194,0.806
+Transversales cargadas (×1.6),Q · Reducir congestión · demanda variable,02,5.889,0.667,1832.333,8.0,0.0,0.407,0.593
+Transversales cargadas (×1.6),Q · Reducir congestión · demanda variable,03a,3.259,0.0,1099.333,7.667,0.093,0.204,0.704
+Transversales cargadas (×1.6),Q · Reducir congestión · demanda variable,03b,11.12,5.667,1109.0,2.333,0.0,0.056,0.944
+Transversales cargadas (×1.6),Q · Reducir congestión · demanda variable,04,12.324,45.333,1960.333,10.333,0.25,0.287,0.463
+Transversales cargadas (×1.6),Q · Reducir congestión · demanda variable,05,8.5,1.333,1031.667,1.0,0.0,0.0,1.0
+Corredor cargado (×1.5),Fijo 45/45,01,15.991,131.333,1190.0,0.0,0.0,1.0,0.0
+Corredor cargado (×1.5),Fijo 45/45,02,4.185,0.667,1593.333,0.0,0.0,1.0,0.0
+Corredor cargado (×1.5),Fijo 45/45,03a,5.241,0.0,1124.333,0.0,0.0,1.0,0.0
+Corredor cargado (×1.5),Fijo 45/45,03b,17.38,0.0,1126.333,0.0,0.0,1.0,0.0
+Corredor cargado (×1.5),Fijo 45/45,04,6.722,35.667,1776.333,0.0,0.0,1.0,0.0
+Corredor cargado (×1.5),Fijo 45/45,05,15.63,3.667,1168.667,0.0,0.0,1.0,0.0
+Corredor cargado (×1.5),Local (heurístico),01,9.5,141.0,1198.0,6.0,0.0,0.25,0.75
+Corredor cargado (×1.5),Local (heurístico),02,6.898,4.0,1598.0,10.333,0.0,0.463,0.537
+Corredor cargado (×1.5),Local (heurístico),03a,4.213,1.333,1129.0,11.667,0.0,0.491,0.509
+Corredor cargado (×1.5),Local (heurístico),03b,9.926,13.333,1136.667,1.667,0.0,0.056,0.944
+Corredor cargado (×1.5),Local (heurístico),04,11.38,33.667,1778.0,4.0,0.028,0.148,0.824
+Corredor cargado (×1.5),Local (heurístico),05,11.074,2.0,1175.667,1.667,0.0,0.056,0.944
+Corredor cargado (×1.5),Q · Reducir congestión,01,11.546,131.0,1199.0,10.0,0.0,0.398,0.602
+Corredor cargado (×1.5),Q · Reducir congestión,02,8.343,1.0,1595.667,7.667,0.0,0.306,0.694
+Corredor cargado (×1.5),Q · Reducir congestión,03a,2.139,5.0,1134.333,1.0,0.0,0.0,1.0
+Corredor cargado (×1.5),Q · Reducir congestión,03b,8.75,0.333,1138.333,5.0,0.0,0.167,0.833
+Corredor cargado (×1.5),Q · Reducir congestión,04,13.769,32.333,1775.667,9.333,0.204,0.435,0.361
+Corredor cargado (×1.5),Q · Reducir congestión,05,10.63,2.0,1176.0,1.667,0.0,0.028,0.972
+Corredor cargado (×1.5),Q · Reducir congestión · demanda variable,01,9.176,131.333,1199.0,3.0,0.0,0.083,0.917
+Corredor cargado (×1.5),Q · Reducir congestión · demanda variable,02,7.315,0.0,1596.333,7.667,0.0,0.389,0.611
+Corredor cargado (×1.5),Q · Reducir congestión · demanda variable,03a,4.167,1.667,1129.333,9.0,0.028,0.343,0.63
+Corredor cargado (×1.5),Q · Reducir congestión · demanda variable,03b,9.12,10.0,1137.0,3.667,0.0,0.13,0.87
+Corredor cargado (×1.5),Q · Reducir congestión · demanda variable,04,13.259,31.667,1777.333,10.0,0.278,0.185,0.537
+Corredor cargado (×1.5),Q · Reducir congestión · demanda variable,05,10.833,2.333,1176.0,1.0,0.0,0.0,1.0

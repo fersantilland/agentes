@@ -40,6 +40,7 @@ from IPython.display import HTML, display
 
 SEGUNDOS = 3600            # Un episodio = una hora = 36 ciclos de 100 s
 FACTOR_DEMANDA = 1.0       # 1.0 = aforos originales. Súbelo (p. ej. 1.3) para simular hora pico
+FACTOR_ACCESO = {}         # Multiplicador opcional por acceso exterior, p. ej. {"Junco NO": 1.5}: demanda desbalanceada
 SEMILLAS_EVAL = [7, 8, 9]  # Misma demanda para todos los controladores
 EPISODIOS = 60             # Horas simuladas de entrenamiento por configuración
 plt.rcParams["animation.embed_limit"] = 60
@@ -400,7 +401,7 @@ def simular(control, semilla, segundos=SEGUNDOS, pesos=None, aprender=False, vis
 
         # Llegadas externas
         for (o, c), tasa in ENTRADAS.items():
-            if azar.random() < FACTOR_DEMANDA * tasa / 3600:
+            if azar.random() < FACTOR_DEMANDA * FACTOR_ACCESO.get(o, 1.0) * tasa / 3600:
                 llegadas += 1
                 filas[o, c].append(Auto(llegadas, crear_ruta(o, c, azar), t))
             fila = filas[o, c]

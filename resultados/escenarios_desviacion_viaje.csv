@@ -1,0 +1,31 @@
+Escenario,Controlador,Tiempo de viaje prom. (s)
+Baja (×0.6),Fijo 45/45,1.14
+Baja (×0.6),Local (heurístico),1.14
+Baja (×0.6),Q · Prioridad flujo,2.07
+Baja (×0.6),Q · Reducir congestión,1.4
+Baja (×0.6),Q · Coordinación y estabilidad,1.8
+Baja (×0.6),Q · Reducir congestión · demanda variable,0.68
+Media (×1.0),Fijo 45/45,0.16
+Media (×1.0),Local (heurístico),0.8
+Media (×1.0),Q · Prioridad flujo,0.15
+Media (×1.0),Q · Reducir congestión,0.75
+Media (×1.0),Q · Coordinación y estabilidad,0.67
+Media (×1.0),Q · Reducir congestión · demanda variable,0.67
+Alta (×1.3),Fijo 45/45,2.19
+Alta (×1.3),Local (heurístico),1.42
+Alta (×1.3),Q · Prioridad flujo,3.53
+Alta (×1.3),Q · Reducir congestión,1.78
+Alta (×1.3),Q · Coordinación y estabilidad,1.48
+Alta (×1.3),Q · Reducir congestión · demanda variable,0.77
+Transversales cargadas (×1.6),Fijo 45/45,0.75
+Transversales cargadas (×1.6),Local (heurístico),0.57
+Transversales cargadas (×1.6),Q · Prioridad flujo,3.08
+Transversales cargadas (×1.6),Q · Reducir congestión,0.49
+Transversales cargadas (×1.6),Q · Coordinación y estabilidad,0.71
+Transversales cargadas (×1.6),Q · Reducir congestión · demanda variable,0.22
+Corredor cargado (×1.5),Fijo 45/45,1.22
+Corredor cargado (×1.5),Local (heurístico),1.11
+Corredor cargado (×1.5),Q · Prioridad flujo,2.65
+Corredor cargado (×1.5),Q · Reducir congestión,0.88
+Corredor cargado (×1.5),Q · Coordinación y estabilidad,0.7
+Corredor cargado (×1.5),Q · Reducir congestión · demanda variable,0.97
