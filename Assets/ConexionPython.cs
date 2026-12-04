@@ -22,7 +22,7 @@ public class ConexionPython : MonoBehaviour
     Dictionary<int, Vector3> origenes = new Dictionary<int, Vector3>();
     Dictionary<int, Quaternion> rotacionesIniciales = new Dictionary<int, Quaternion>();
     float tiempoMovimiento = 0f;
-    Color apagado = new Color(0.18f, 0.18f, 0.18f);
+    HashSet<string> avisosLuces = new HashSet<string>();
 
     [Serializable]
     public class AutoDatos
@@ -142,17 +142,41 @@ public class ConexionPython : MonoBehaviour
             rotacionesIniciales.Remove(id);
         }
         foreach (LuzDatos luz in cuadro.luces)
-        {
-            Pintar(luz.nombre + " rojo", luz.estado == "rojo" ? Color.red : apagado);
-            Pintar(luz.nombre + " amarillo", luz.estado == "amarillo" ? Color.yellow : apagado);
-            Pintar(luz.nombre + " verde", luz.estado == "verde" ? Color.green : apagado);
-        }
+            CambiarLuz(luz.nombre, luz.estado);
     }
 
-    void Pintar(string nombre, Color color)
+    // Primero apagamos las tres luces y luego encendemos solo una.
+    void CambiarLuz(string nombre, string estado)
     {
-        Transform esfera = escenario.Find(nombre);
-        if (esfera != null) esfera.GetComponent<Renderer>().material.color = color;
+        Pintar(nombre + " rojo", Color.red, false);
+        Pintar(nombre + " amarillo", Color.yellow, false);
+        Pintar(nombre + " verde", Color.green, false);
+
+        if (estado == "verde")
+            Pintar(nombre + " verde", Color.green, true);
+        else if (estado == "amarillo")
+            Pintar(nombre + " amarillo", Color.yellow, true);
+        else
+            Pintar(nombre + " rojo", Color.red, true);
+    }
+
+    void Pintar(string nombre, Color color, bool encendida)
+    {
+        int encontrados = 0;
+        // Revisar todos los hijos: Find solo devuelve el primero
+        // si hay dos luces con el mismo nombre despues de un merge.
+        foreach (Transform esfera in escenario)
+        {
+            if (esfera.name != nombre) continue;
+            Renderer r = esfera.GetComponent<Renderer>();
+            if (r == null) continue;
+            encontrados++;
+            r.enabled = encendida;
+            if (encendida) r.material.color = color;
+        }
+        if (encontrados != 1 && avisosLuces.Add(nombre))
+            Debug.LogWarning("Luz " + nombre + ": se encontraron " + encontrados
+                + " objetos (deberia existir uno). Revisa Escenario.");
     }
 
     void Cerrar()
